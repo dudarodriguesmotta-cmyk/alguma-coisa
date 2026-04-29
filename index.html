@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Nump | Sua nuvem simples e veloz</title>
+    <meta name="description" content="Nump é uma plataforma de armazenamento em nuvem simples, rápida e segura. Envie, organize e compartilhe seus arquivos com facilidade.">
+    <meta name="keywords" content="armazenamento em nuvem, upload de arquivos, compartilhar arquivos, cloud storage, Nump">
+    <meta name="author" content="Nump">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <section class="nav-container">
+
+            <!-- LOGO -->
+            <a href="index.html" class="logo" aria-label="Página inicial do Nump">
+                <span class="logo-icon">⭐</span>
+                <span style="letter-spacing: -1px;">Nump</span>
+            </a>
+
+            <!-- AÇÕES -->
+            <div class="actions">
+                <a href="login.html" class="login-link" aria-label="Acessar conta">Login</a>
+                <a href="#" class="btn" aria-label="Criar conta">Cadastrar</a>
+                <img id="theme-toggle"
+                    src="https://img.icons8.com/plumpy/30/crescent-moon.png"
+                    alt="Alternar tema claro e escuro">
+            </div>
+
+        </section>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="home-container">
+            <div id="home">
+                <h1>Sua nuvem, <br>mais simples.</h1>
+                <p>
+                    Armazene e compartilhe arquivos de forma simples.
+                </p>
+            </div>
+        </section>
+
+        <!-- UPLOAD -->
+        <section class="upload-container">
+            <input type="file" id="fileInput" multiple style="display: none;">
+
+            <div class="upload-box" id="drop-area" aria-label="Área de envio de arquivos">
+                <div class="upload-icon">📂</div>
+                <h3>Envie seus arquivos</h3>
+                <p>Arraste para cá ou <span>clique para selecionar</span></p>
+            </div>
+
+            <ul id="file-list" aria-live="polite"></ul>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features">
+
+            <div class="feature-card">
+                <div class="f-icon">⚡</div>
+                <h3>Velocidade</h3>
+                <p>Uploads ultra-rápidos otimizados para qualquer conexão.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="f-icon">🗂️</div>
+                <h3>Organização</h3>
+                <p>Gerencie seus arquivos com facilidade e encontre tudo rapidamente.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="f-icon">📱</div>
+                <h3>Compartilhamento</h3>
+                <p>Compartilhe arquivos e pastas de forma simples e instantânea.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Nump. Simplicidade em cada bit.</p>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        const toggle = document.getElementById("theme-toggle");
+        const dropArea = document.getElementById("drop-area");
+        const fileInput = document.getElementById("fileInput");
+        const fileList = document.getElementById("file-list");
+
+        // Tema
+        toggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+            toggle.src = document.body.classList.contains("light-mode")
+                ? "https://img.icons8.com/external-tanah-basah-glyph-tanah-basah/48/external-sun-summer-tanah-basah-glyph-tanah-basah.png"
+                : "https://img.icons8.com/plumpy/48/crescent-moon.png";
+        });
+
+        // Upload
+        dropArea.addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", () => showFiles(fileInput.files));
+
+        dropArea.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            dropArea.classList.add("drag-active");
+        });
+
+        ["dragleave", "drop"].forEach(e =>
+            dropArea.addEventListener(e, () =>
+                dropArea.classList.remove("drag-active"))
+        );
+
+        dropArea.addEventListener("drop", (e) => {
+            e.preventDefault();
+            showFiles(e.dataTransfer.files);
+        });
+
+        function showFiles(files) {
+            fileList.innerHTML = "";
+            [...files].forEach(file => {
+                const li = document.createElement("li");
+                li.innerHTML = `<span>📄 ${file.name}</span> <small>${(file.size / 1024).toFixed(1)} KB</small>`;
+                fileList.appendChild(li);
+            });
+        }
+    </script>
+
+</body>
+</html>

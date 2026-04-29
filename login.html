@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Nump</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="login-box">
+        <a href="index.html" class="login-logo">⭐ Nump</a>
+        <h2>Bem-vindo de volta</h2>
+        <p>Acesse sua conta para gerenciar seus arquivos</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>E-mail</label>
+                <input type="email" placeholder="exemplo@nump.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="options">
+                <label><input type="checkbox"> Lembrar-me</label>
+                <a href="#">Esqueceu a senha?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Entrar</button>
+        </form>
+
+        <div class="divider"><span>ou</span></div>
+
+        <button class="google-btn">
+            <img src="https://img.icons8.com/color/16/000000/google-logo.png" alt="Google">
+            Entrar com Google
+        </button>
+
+        <p class="register">Novo por aqui? <a href="#">Criar conta agora</a></p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.location.href = "index.html"; // Redireciona para a home
+        });
+    </script>
+
+</body>
+
+</html>
